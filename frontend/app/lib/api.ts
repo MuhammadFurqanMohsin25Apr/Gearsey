@@ -10,7 +10,7 @@ class ApiError extends Error {
   constructor(
     public status: number,
     message: string,
-    public data?: unknown
+    public data?: unknown,
   ) {
     super(message);
     this.name = "ApiError";
@@ -19,7 +19,7 @@ class ApiError extends Error {
 
 async function request<T>(
   endpoint: string,
-  options: RequestOptions = {}
+  options: RequestOptions = {},
 ): Promise<T> {
   const { params, ...fetchOptions } = options;
 
@@ -61,7 +61,7 @@ async function request<T>(
       throw new ApiError(
         response.status,
         errorData.message || `HTTP error! status: ${response.status}`,
-        errorData
+        errorData,
       );
     }
 
@@ -70,12 +70,9 @@ async function request<T>(
     if (error instanceof ApiError) {
       throw error;
     }
-    // Return empty success response for network errors instead of throwing
-    console.warn(
-      `API request failed for ${endpoint}:`,
-      error instanceof Error ? error.message : "Unknown error"
-    );
-    return { products: [], categories: [], auctions: [] } as T;
+    const message = error instanceof Error ? error.message : "Network error";
+    console.warn(`API request failed for ${endpoint}:`, message);
+    throw new ApiError(0, message);
   }
 }
 
@@ -339,7 +336,7 @@ export const api = {
       }>("/users/" + userId + "/stats"),
     updateProfile: (
       userId: string,
-      data: { name?: string; phone?: string; address?: string }
+      data: { name?: string; phone?: string; address?: string },
     ) =>
       request("/users/" + userId, {
         method: "PUT",

@@ -19,7 +19,7 @@
     "express": "^5.1.0",
     "express-rate-limit": "^8.1.0",
     "express-slow-down": "^3.0.0",
-    "mongodb": "^6.19.0",
+    "mongodb": "^6.21.0",
     "mongoose": "^8.18.1",
     "multer": "^2.0.2",
     "tsx": "^4.20.5",
